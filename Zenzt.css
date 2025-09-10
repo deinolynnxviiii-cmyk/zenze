@@ -1,0 +1,88 @@
+*{
+margin: 0;
+padding: 0;
+font-family: sans-serif;
+}
+
+
+:root {
+  --root: hsl(0 0% 12%);
+  --top-layr: hsl(0 0% 25%);
+  --node-layr: hsl(0 0% 37%);
+  --hover: hsl(0 0% 17%);
+
+  
+  --text: hsl(0 0% 89%);
+  --muded: hsl(0 0% 75%);
+  --muted: hsl(0 0% 55%);
+  --dein: hsl(0 0% 47%);
+}
+
+body{
+  background-color: var(--root);
+  color: var(--text);
+
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 
+  "header"
+  "main"
+  "footer";
+}
+
+/* ...existing code... */
+
+button,
+.nav-btn {
+  border-radius: 50px;
+  background: transparent;
+  padding: 0.4em 0.9em;
+  border: 1px solid var(--node-layr);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover,
+.nav-btn:hover {
+  background: var(--hover);
+}
+
+
+
+header {
+  grid-area: header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+}
+
+
+main {
+  grid-area: main;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0; /* Prevents overflow issues */
+}
+
+#theshow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 65%;
+}
+
+
+footer {
+  grid-area: footer;
+  margin-top: auto;
+  text-align: center;
+
+  font-size: .8rem;
+  padding: .3em .9em;
+}
